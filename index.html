@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesefix – Leseverständnis-Training</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Lesefix</h1>
+    <div id="score">Richtig: <span id="score-correct">0</span> / <span id="score-total">0</span></div>
+  </header>
+
+  <main>
+    <section id="screen-start" class="screen">
+      <p>
+        Du bekommst <strong>20 Sekunden</strong>, um einen Text zu lesen. Danach verschwindet
+        der Text und du musst aus vier Antworten die einzige auswählen, die laut Text korrekt ist.
+      </p>
+      <button id="btn-start" class="btn-primary">Start</button>
+      <button id="btn-manage" class="btn-secondary">Fragen verwalten</button>
+    </section>
+
+    <section id="screen-reading" class="screen hidden">
+      <div class="timer-wrap">
+        <div id="timer-bar"></div>
+      </div>
+      <div id="timer-number">20</div>
+      <p id="reading-category" class="category-tag"></p>
+      <p id="reading-text"></p>
+      <button id="btn-skip" class="btn-secondary">Schon gelesen? Weiter →</button>
+    </section>
+
+    <section id="screen-answering" class="screen hidden">
+      <p class="question-prompt">Welche Aussage trifft laut Text zu?</p>
+      <div id="options"></div>
+    </section>
+
+    <section id="screen-feedback" class="screen hidden">
+      <p id="feedback-message"></p>
+      <button id="btn-next" class="btn-primary">Nächste Frage</button>
+    </section>
+
+    <section id="screen-manage" class="screen hidden">
+      <h2>Fragen verwalten</h2>
+      <div class="manage-actions">
+        <button id="btn-show-add" class="btn-primary">+ Neue Frage</button>
+        <button id="btn-back-start" class="btn-secondary">Zurück zum Start</button>
+      </div>
+      <p>Eingebaute Fragen: <span id="seed-count"></span></p>
+      <h3>Eigene Fragen (<span id="custom-count">0</span>)</h3>
+      <ul id="custom-list"></ul>
+    </section>
+
+    <section id="screen-add" class="screen hidden">
+      <h2>Neue Frage hinzufügen</h2>
+      <form id="add-form">
+        <label>Kategorie
+          <select id="f-category">
+            <option>Wissenschaft</option>
+            <option>Politik</option>
+            <option>Sonstiges</option>
+          </select>
+        </label>
+        <label>Text
+          <textarea id="f-text" rows="6" required></textarea>
+        </label>
+        <div class="option-fields">
+          <label>Antwort A <input type="text" id="f-opt-0" required></label>
+          <label>Antwort B <input type="text" id="f-opt-1" required></label>
+          <label>Antwort C <input type="text" id="f-opt-2" required></label>
+          <label>Antwort D <input type="text" id="f-opt-3" required></label>
+        </div>
+        <fieldset>
+          <legend>Welche Antwort ist richtig?</legend>
+          <label><input type="radio" name="correct" value="0" required> A</label>
+          <label><input type="radio" name="correct" value="1"> B</label>
+          <label><input type="radio" name="correct" value="2"> C</label>
+          <label><input type="radio" name="correct" value="3"> D</label>
+        </fieldset>
+        <p class="hint">
+          Tipp: Halte alle vier Antworten ähnlich lang und ähnlich formuliert, damit man die
+          richtige Antwort nicht ohne den Text erraten kann (z.B. nicht nur die korrekte Antwort
+          mit Einschränkungen wie "manchmal" oder "kann" formulieren, die anderen aber absolut).
+        </p>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Speichern</button>
+          <button type="button" id="btn-cancel-add" class="btn-secondary">Abbrechen</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
